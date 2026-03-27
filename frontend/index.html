@@ -90,13 +90,13 @@
             }
 
             async function ara() {
-                let aranan = document.getElementById("search").value.toLowerCase();
+                let aranan = document.getElementById("search").value.toLowerCase("tr");
                 let res = await
                 fetch("http://localhost:3000/contacts");
                 let data = await res.json();
 
                 let filtre = data.filter(item => 
-                    item.name.toLowerCase().includes(aranan) ||
+                    item.name.toLowerCase("tr").includes(aranan) ||
                     item.no.includes(aranan)
                 );
                 listele(filtre);
