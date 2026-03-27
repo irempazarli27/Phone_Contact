@@ -9,14 +9,14 @@
     margin-top: 40px;
     height: 600px;
     width: 400px;
-    background-color: rgb(163, 181, 225);
+    background-color: rgb(118, 119, 122);
     align-content: start;
     justify-self: center;
 }
 
 .navbar {
     height: 80px;
-    background-color: rgb(157, 203, 231);
+    background-color: rgb(68, 68, 68);
     align-content: center;
 }
 
@@ -25,16 +25,22 @@
     width: 200px;
     margin-left: 45px;
     margin-right: 20px;
+    border-radius: 20px;
+    border: 0px;
 }
 
 #srchbtn {
     height: 30px;
     width: 50px;
+    border-radius: 15px;
+    border: 0px;
 }
 
 #addbtn {
     height: 30px;
     width: 50px;
+    border-radius: 15px;
+    border: 0px;
 }
 
 #nameInput {
@@ -42,12 +48,16 @@
     width: 150px;
     margin-top: 10px;   
     margin-left: 15px; 
+    border-radius: 20px;
+    border: 0px;
 }
 
 #noInput {
     height: 30px;
     width: 150px;
     margin-top: 10px;  
+    border-radius: 20px;
+    border: 0px;
 }
 
 #liste {
@@ -55,23 +65,39 @@
     list-style: none;   
     padding: 0;
     margin: 0;
+    margin-top: 10px;
 }
 
 ul li {
-    border: 1px solid #ccc;
-    padding: 10px;
-    margin-bottom: 10px;
-    margin: 15px;
-    background-color: #c9cfff;
-    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid #6e6e6e;
+    padding: 5px;
+    margin: 0px;
+    background-color: rgb(118, 119, 122);
+    font-size: 25px;
+    height: 50px;
+    color: white;
+    font-family: 'Times New Roman', Times, serif;
 }
 
 #silbtn {
-    font-size: 10px;
-    margin-left: 100px;
+    font-size: 15px;
+    border-radius: 10px;
+    width: 25px;
+    border: 0px;
 }
 
 #guncellebtn {
-    font-size: 10px;
-    margin-left: 5px;
+    font-size: 15px;
+    border-radius: 20px;
+    width: 80px;
+    border: 0px;
+}
+
+.btnlr {
+    display: flex;
+    gap: 5px;
+    margin-right: 10px;
 }
