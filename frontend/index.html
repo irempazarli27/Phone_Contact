@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Phone_Contact</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <div class="main">
+            <div class="navbar">
+                <input type="text" placeholder="Ara" id="search">
+                <button id="srchbtn" onclick="ara()">Ara</button>
+            </div>
+            <div>
+                <input type="text" id="nameInput" placeholder="İsim">
+                <input type="text" id="noInput" placeholder="Numara">
+                <button id="addbtn" onclick="ekle()">Ekle</button>
+                <div class="card">
+                    <ul id="liste"></ul>
+                </div>
+            </div>
+        </div>
+        
+        <script>
+            async function verileriGetir() {
+                let res = await
+                fetch("http://localhost:3000/contacts");
+                let data = await res.json();
+                listele(data); 
+            }
+
+            async function ekle() {
+                let name = document.getElementById("nameInput").value;
+                let no = document.getElementById("noInput").value;
+
+                if(name === "" || no === ""){
+                    alert("İsim ve numara boş bırakılamaz!");
+                    return;
+                }
+                await
+                fetch("http://localhost:3000/contacts", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({name, no})
+                });
+                verileriGetir();
+
+                document.getElementById("nameInput").value="";
+                document.getElementById("noInput").value="";
+            }
+
+            function listele(list) {
+                let liste = document.getElementById("liste");
+                liste.innerHTML = "";
+
+                list.forEach(item => {
+                    liste.innerHTML += `
+                    <li> ${item.name} - ${item.no}
+                        <button id="silbtn" onclick="sil('${item._id}')">Sil</button>
+                        <button id="guncellebtn" onclick="guncelle('${item._id}')">Güncelle</button>
+                    </li>
+                    `
+                });
+            }
+
+            async function sil(id) {
+                await
+                fetch(`http://localhost:3000/contacts/${id}`, {
+                    method: "DELETE"
+                });
+                verileriGetir();
+            }
+
+            async function guncelle(id) {
+                let yeniIsim = prompt("Yeni isim:");
+                let yeniNo = prompt("Yeni numara:");
+
+                await
+                fetch(`http://localhost:3000/contacts/${id}`, {
+                    method: "PUT",
+                    headers:{
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({name: yeniIsim, no: yeniNo})
+                });
+                verileriGetir();
+            }
+
+            async function ara() {
+                let aranan = document.getElementById("search").value.toLowerCase();
+                let res = await
+                fetch("http://localhost:3000/contacts");
+                let data = await res.json();
+
+                let filtre = data.filter(item => 
+                    item.name.toLowerCase().includes(aranan) ||
+                    item.no.includes(aranan)
+                );
+                listele(filtre);
+            }
+            window.onload=verileriGetir;
+
+        </script>
+        </div>
+    </body>
+</html>
